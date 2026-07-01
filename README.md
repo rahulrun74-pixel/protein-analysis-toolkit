@@ -5,7 +5,7 @@ A modular, interactive bioinformatics web application built using **Python** and
 This toolkit is designed for educational and research-style workflows, simulating early-stage bioinformatics pipelines used in computational biology labs.
 
 ---
-
+For DEMO Streamlit link: https://protein-analysis-toolkit-hkntvkqxrse2vsqrlhj6bb.streamlit.app/
 ## 🚀 Features
 
 ### 🧪 Sequence Analysis
