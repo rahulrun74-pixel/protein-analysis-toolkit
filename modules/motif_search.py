@@ -5,29 +5,41 @@ def find_nglycosylation_sites(sequence):
     """
     Find N-glycosylation motifs.
 
-    Pattern:
-    N{P}[ST]{P}
+    Standard pattern:
+    N-X-S/T
 
-    Meaning:
-    N - Asparagine
-    Not Proline
-    S or T
-    Not Proline
+    Conditions:
+    N = Asparagine
+    X = Any amino acid except Proline (P)
+    S/T = Serine (S) or Threonine (T)
+
+    Returns:
+        List of dictionaries containing:
+        - Motif
+        - Start
+        - End
     """
 
     sequence = sequence.upper()
-
-    pattern = r"N[^P][ST][^P]"
+    sequence = sequence.replace(" ", "").replace("\n", "")
 
     matches = []
 
-    for match in re.finditer(pattern, sequence):
+    # Scan every position to detect overlapping motifs
+    for i in range(len(sequence) - 2):
 
-        matches.append({
-            "Motif": match.group(),
-            "Start": match.start() + 1,
-            "End": match.end()
-        })
+        motif = sequence[i:i + 3]
+
+        if (
+            motif[0] == "N"
+            and motif[1] != "P"
+            and motif[2] in ["S", "T"]
+        ):
+            matches.append({
+                "Motif": motif,
+                "Start": i + 1,
+                "End": i + 3
+            })
 
     return matches
 
